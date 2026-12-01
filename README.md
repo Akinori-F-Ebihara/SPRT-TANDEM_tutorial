@@ -1,6 +1,8 @@
 # SPRT-TANDEM tutorial
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akinori-F-Ebihara/SPRT-TANDEM-tutorial/blob/main/SPRT_TANDEM_tutorial_PyTorch.ipynb)
+**General tutorial**: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akinori-F-Ebihara/SPRT-TANDEM-tutorial/blob/main/SPRT_TANDEM_tutorial_PyTorch.ipynb)
+
+**Lecture exercise**: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akinori-F-Ebihara/SPRT-TANDEM-tutorial/blob/main/SPRT_TANDEM_exercise_student.ipynb)
 
 In this tutorial, we show you how to train & evaluate the __SPRT-TANDEM__ algorithm on a sequential dataset. The tutorial is designed to work on [Google Colab](https://colab.research.google.com/).  
 
@@ -17,7 +19,7 @@ In this tutorial, we show you how to train & evaluate the __SPRT-TANDEM__ algori
 The notebook can be executed on your own machine as well. It needs NumPy, Matplotlib, and PyTorch, and no GPU is required:
 
 ```
-git clone https://github.com/Akinorfi-F-Ebihara/SPRT-TANDEM-tutorial.git
+git clone https://github.com/Akinori-F-Ebihara/SPRT-TANDEM-tutorial.git
 cd SPRT-TANDEM-tutorial
 pip install numpy matplotlib torch jupyterlab
 jupyter lab SPRT_TANDEM_tutorial_PyTorch.ipynb
