@@ -2,7 +2,7 @@
 
 **General tutorial**: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akinori-F-Ebihara/SPRT-TANDEM-tutorial/blob/main/SPRT_TANDEM_tutorial_PyTorch.ipynb)
 
-**Lecture exercise**: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akinori-F-Ebihara/SPRT-TANDEM-tutorial/blob/main/SPRT_TANDEM_exercise_student.ipynb)
+<!-- **Lecture exercise**: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akinori-F-Ebihara/SPRT-TANDEM-tutorial/blob/main/SPRT_TANDEM_exercise_student.ipynb) -->
 
 In this tutorial, we show you how to train & evaluate the __SPRT-TANDEM__ algorithm on a sequential dataset. The tutorial is designed to work on [Google Colab](https://colab.research.google.com/).  
 
@@ -255,10 +255,10 @@ The vertical steps do not appear, because they are distributed identically under
 In the notebook, a small network that has the structure of the conceptual figure above (a feature extractor followed by a temporal integrator) is trained with the multiplet cross-entropy loss [1] alone (the ordinary cross-entropy loss averaged over the windows of $1$ to $N+1$ consecutive frames), and the TANDEM formula converts its outputs to the estimated LLR, $\hat{\Lambda}_t$. The true LLR is never used for the training: it serves only to check the answer. The numbers quoted below are the outputs of the notebook with its default settings.
 
 <div align="center">
-<img src="./images/particle_llr.png" width="100%" alt="Left: horizontal position of one particle from each class. Right: log-likelihood ratio of the same two sequences. The estimate with N = 1 stays on the true LLR, while the estimate with N = 0 grows about three times as fast.">
+<img src="./images/Estimation.png" width="50%" alt="Left: horizontal position of one particle from each class. Right: log-likelihood ratio of the same two sequences. The estimate with N = 1 stays on the true LLR, while the estimate with N = 0 grows about three times as fast.">
 </div>
 
-The right panel shows the LLRs of two test sequences, one from each class. With $N = 1$, the estimated LLR (solid lines) stays on the true LLR (wide pale lines). Over the 10,000 test sequences and all frames, the mean absolute error is 0.36, which is small compared with the size of the LLR itself (about $\pm 17$ on average at the last frame), and the slope of the estimated LLR against the true LLR is 1.02. The SPRT-TANDEM thus recovers both the correct class and the value of the LLR.
+The above figure shows the LLRs of two test sequences, one from each class. With $N = 1$, the estimated LLR (solid lines) stays on the true LLR (wide pale lines). Over the 10,000 test sequences and all frames, the mean absolute error is 0.36, which is small compared with the size of the LLR itself (about $\pm 17$ on average at the last frame), and the slope of the estimated LLR against the true LLR is 1.02. The SPRT-TANDEM thus recovers both the correct class and the value of the LLR.
 
 ### What changes with the order N?
 $N$ in the TANDEM formula is the number of preceding frames whose correlation with the current frame is taken into account. In this example each frame depends directly on the previous frame only, which makes $N = 1$ the order that the data require.
